@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore MediaLookup.sln
+
+      - name: Build
+        run: dotnet build MediaLookup.sln --configuration Release --no-restore
+
+      - name: Test
+        # Phase 0 acceptance: tests run in CI with no live provider keys.
+        run: dotnet test MediaLookup.sln --configuration Release --no-build --verbosity normal

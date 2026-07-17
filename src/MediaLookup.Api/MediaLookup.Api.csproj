@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>MediaLookup.Api</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MediaLookup.Domain\MediaLookup.Domain.csproj" />
+    <ProjectReference Include="..\MediaLookup.Infrastructure\MediaLookup.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,20 @@
+{
+  "id": "yjcaEAAAQBAJ",
+  "volumeInfo": {
+    "title": "The Pragmatic Programmer",
+    "subtitle": "Your Journey to Mastery",
+    "authors": ["Andrew Hunt", "David Thomas"],
+    "publisher": "Addison-Wesley Professional",
+    "publishedDate": "2019-09-13",
+    "description": "The Pragmatic Programmer is one of those rare tech audiobooks you'll listen, re-listen, and listen to again over the years.",
+    "categories": ["Computers"],
+    "industryIdentifiers": [
+      { "type": "ISBN_13", "identifier": "9780135957059" },
+      { "type": "ISBN_10", "identifier": "0135957052" }
+    ],
+    "imageLinks": {
+      "thumbnail": "http://books.google.com/books/content?id=yjcaEAAAQBAJ&printsec=frontcover&img=1"
+    },
+    "infoLink": "https://books.google.com/books/about/The_Pragmatic_Programmer.html"
+  }
+}

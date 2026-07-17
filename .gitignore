@@ -1,0 +1,32 @@
+## .NET build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.user
+*.suo
+.vs/
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## Test results
+[Tt]est[Rr]esult*/
+*.trx
+coverage*.json
+coverage*.xml
+*.coverage
+
+## Secrets / local config — never commit provider keys (§8)
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+secrets.json
+
+## OS
+.DS_Store
+Thumbs.db
