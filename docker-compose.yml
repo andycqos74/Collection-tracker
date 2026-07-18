@@ -1,0 +1,39 @@
+# Local dev / VPS stack: the API plus a MySQL instance for cache + saved
+# collection (§6). Provider secrets come from a .env file (never committed).
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__MediaLookupDb: "Server=db;Port=3306;Database=medialookup;User=medialookup;Password=${MYSQL_APP_PASSWORD:-medialookup};"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: medialookup
+      MYSQL_USER: medialookup
+      MYSQL_PASSWORD: ${MYSQL_APP_PASSWORD:-medialookup}
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  db-data:
