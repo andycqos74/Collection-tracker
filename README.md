@@ -75,6 +75,9 @@ cp .env.example .env      # then fill in as you provision keys
 docker compose up --build
 ```
 
+For deploying to the Linux VPS (Docker Compose, HTTPS, updates), see
+[`DEPLOYMENT.md`](./DEPLOYMENT.md).
+
 ### Example
 
 ```bash
